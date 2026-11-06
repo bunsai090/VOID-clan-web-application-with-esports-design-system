@@ -1,5 +1,37 @@
-# Logs
-logs
+# -----------------------------------------------------------------------------
+# Dependencies
+# -----------------------------------------------------------------------------
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/
+
+# -----------------------------------------------------------------------------
+# Production Builds & Bundler Outputs
+# -----------------------------------------------------------------------------
+dist/
+dist-ssr/
+build/
+out/
+*.local
+
+# -----------------------------------------------------------------------------
+# Environment Variables, Secrets & Credentials
+# -----------------------------------------------------------------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+*.pem
+*.key
+*.cert
+
+# -----------------------------------------------------------------------------
+# Logs & Diagnostic Dumps
+# -----------------------------------------------------------------------------
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,23 +39,40 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# -----------------------------------------------------------------------------
+# Operating System & Cache Files
+# -----------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+*.tmp
+*.temp
+*.bak
 
-# Environment variables
-.env
-.env.local
-.env.*.local
-
-# Editor directories and files
+# -----------------------------------------------------------------------------
+# IDE & Editor Settings
+# -----------------------------------------------------------------------------
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+*.sublime-workspace
+
+# -----------------------------------------------------------------------------
+# AI Agent & Local Tooling Cache
+# -----------------------------------------------------------------------------
+# Local agent configuration and skills (kept on local machine only)
+.agent/
+.agents/
+.gemini/
+scratch/
+brain/
