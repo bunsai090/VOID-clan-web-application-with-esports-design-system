@@ -1,0 +1,30 @@
+import type { Member } from '../types/clan';
+
+// SAMPLE DATA — placeholder players only. Replace with real VOID roster from the Admin dashboard.
+const BIO = 'Sample biography. Replace this with the player\u2019s real story, background and role inside VOID.';
+
+export const sampleMembers: Member[] = [
+{ id: 'm01', ign: 'Player_01', biography: BIO, clanPosition: 'leader', squadId: 'sq_alpha', joinDate: '2024-01-01', playerStatus: 'active', responsibilities: ['Sets clan direction and long-term goals', 'Final say on recruitment and promotions', 'Represents VOID in alliances and tournaments'], socialLinks: { discord: 'https://discord.gg/', facebook: 'https://facebook.com/' }, stats: [], featured: true },
+{ id: 'm02', ign: 'Player_02', biography: BIO, clanPosition: 'co_leader', squadId: 'sq_alpha', joinDate: '2024-01-03', playerStatus: 'active', responsibilities: ['Leads Squad Alpha', 'Coordinates scrims and training sessions'], socialLinks: { discord: 'https://discord.gg/' }, stats: [], featured: true },
+{ id: 'm03', ign: 'Player_03', biography: BIO, clanPosition: 'co_leader', squadId: 'sq_bravo', joinDate: '2024-01-05', playerStatus: 'active', responsibilities: ['Leads Squad Bravo', 'Manages member conduct and disputes'], socialLinks: {}, stats: [], featured: true },
+{ id: 'm04', ign: 'Player_04', biography: BIO, clanPosition: 'officer', squadId: 'sq_charlie', joinDate: '2024-02-10', playerStatus: 'active', responsibilities: ['Leads Squad Charlie', 'Reviews recruitment applications'], socialLinks: {}, stats: [], featured: true },
+{ id: 'm05', ign: 'Player_05', biography: BIO, clanPosition: 'officer', squadId: 'sq_delta', joinDate: '2024-02-14', playerStatus: 'active', responsibilities: ['Leads Squad Delta', 'Onboards new recruits'], socialLinks: {}, stats: [], featured: false },
+{ id: 'm06', ign: 'Player_06', biography: BIO, clanPosition: 'officer', squadId: 'sq_alpha', joinDate: '2024-03-02', playerStatus: 'active', responsibilities: ['Schedules clan events'], socialLinks: {}, stats: [], featured: true },
+{ id: 'm07', ign: 'Player_07', biography: BIO, clanPosition: 'officer', squadId: 'sq_bravo', joinDate: '2024-03-09', playerStatus: 'active', responsibilities: ['Tracks achievements and records'], socialLinks: {}, stats: [], featured: false },
+{ id: 'm08', ign: 'Player_08', biography: BIO, clanPosition: 'moderator', squadId: 'sq_charlie', joinDate: '2024-03-20', playerStatus: 'active', responsibilities: ['Moderates the community Discord'], socialLinks: {}, stats: [], featured: true },
+{ id: 'm09', ign: 'Player_09', biography: BIO, clanPosition: 'moderator', squadId: 'sq_delta', joinDate: '2024-04-01', playerStatus: 'active', responsibilities: ['Maintains the media gallery'], socialLinks: {}, stats: [], featured: false },
+{ id: 'm10', ign: 'Player_10', biography: BIO, clanPosition: 'member', squadId: 'sq_alpha', joinDate: '2024-04-12', playerStatus: 'inactive', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm11', ign: 'Player_11', biography: BIO, clanPosition: 'member', squadId: 'sq_bravo', joinDate: '2024-04-18', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: true },
+{ id: 'm12', ign: 'Player_12', biography: BIO, clanPosition: 'member', squadId: 'sq_charlie', joinDate: '2024-05-02', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm13', ign: 'Player_13', biography: BIO, clanPosition: 'member', squadId: 'sq_delta', joinDate: '2024-05-15', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm14', ign: 'Player_14', biography: BIO, clanPosition: 'member', squadId: 'sq_alpha', joinDate: '2024-06-01', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm15', ign: 'Player_15', biography: BIO, clanPosition: 'member', squadId: 'sq_bravo', joinDate: '2024-06-11', playerStatus: 'inactive', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm16', ign: 'Player_16', biography: BIO, clanPosition: 'member', squadId: 'sq_charlie', joinDate: '2024-07-04', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm17', ign: 'Player_17', biography: BIO, clanPosition: 'member', squadId: 'sq_delta', joinDate: '2024-07-21', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm18', ign: 'Player_18', biography: BIO, clanPosition: 'member', squadId: 'sq_alpha', joinDate: '2024-08-09', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm19', ign: 'Player_19', biography: BIO, clanPosition: 'member', squadId: 'sq_bravo', joinDate: '2024-08-30', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm20', ign: 'Player_20', biography: BIO, clanPosition: 'member', squadId: 'sq_charlie', joinDate: '2024-09-14', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm21', ign: 'Player_21', biography: BIO, clanPosition: 'member', squadId: 'sq_delta', joinDate: '2024-10-02', playerStatus: 'inactive', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm22', ign: 'Player_22', biography: BIO, clanPosition: 'member', squadId: null, joinDate: '2024-11-08', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm23', ign: 'Player_23', biography: BIO, clanPosition: 'member', squadId: null, joinDate: '2024-12-01', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false },
+{ id: 'm24', ign: 'Player_24', biography: BIO, clanPosition: 'member', squadId: null, joinDate: '2025-01-10', playerStatus: 'active', responsibilities: [], socialLinks: {}, stats: [], featured: false }];

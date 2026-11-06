@@ -1,0 +1,122 @@
+/* --- MANAGED FONT IMPORTS START (do not edit manually) --- */
+/* INTERNAL USE NAME: Heading */
+@import url('https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* INTERNAL USE NAME: Mono */
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* --- MANAGED FONT IMPORTS END --- */
+
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import './_designSystem/ds-6551b66a-cfd3-4df9-a9b1-9ead8d7fe7e9/index.css';
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+@custom-variant dark (&:is(.dark *));
+/* VOID — light theme */
+:root {
+  --background: #f4f4f5;
+  --foreground: #101116;
+  --card: #ffffff;
+  --card-foreground: #101116;
+  --popover: #ffffff;
+  --popover-foreground: #101116;
+  --primary: #7c5ce6;
+  --primary-foreground: #ffffff;
+  --secondary: #e6e6ea;
+  --secondary-foreground: #101116;
+  --muted: #ebebee;
+  --muted-foreground: #5d5e6a;
+  --accent: #e6e6ea;
+  --accent-foreground: #101116;
+  --destructive: #dc2626;
+  --destructive-foreground: #dc2626;
+  --success: #16a34a;
+  --border: #dcdce2;
+  --input: #d2d2da;
+  --ring: #7c5ce6;
+  --chart-1: #7c5ce6;
+  --chart-2: #92939f;
+  --chart-3: #252630;
+  --chart-4: #a78bfa;
+  --chart-5: #c4b5fd;
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #101116;
+  --sidebar-primary: #7c5ce6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ebebee;
+  --sidebar-accent-foreground: #101116;
+  --sidebar-border: #dcdce2;
+  --sidebar-ring: #7c5ce6;
+}
+/* VOID — dark theme (default) */
+:root.dark {
+  --background: #101116;
+  --foreground: #f4f4f5;
+  --card: #16171e;
+  --card-foreground: #f4f4f5;
+  --popover: #16171e;
+  --popover-foreground: #f4f4f5;
+  --primary: #a78bfa;
+  --primary-foreground: #101116;
+  --secondary: #252630;
+  --secondary-foreground: #f4f4f5;
+  --muted: #1c1d25;
+  --muted-foreground: #92939f;
+  --accent: #252630;
+  --accent-foreground: #f4f4f5;
+  --destructive: #f87171;
+  --destructive-foreground: #f87171;
+  --success: #4ade80;
+  --border: #252630;
+  --input: #2e2f3a;
+  --ring: #a78bfa;
+  --chart-1: #a78bfa;
+  --chart-2: #92939f;
+  --chart-3: #f4f4f5;
+  --chart-4: #7c5ce6;
+  --chart-5: #c4b5fd;
+  --sidebar: #0c0d11;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-primary: #a78bfa;
+  --sidebar-primary-foreground: #101116;
+  --sidebar-accent: #1c1d25;
+  --sidebar-accent-foreground: #f4f4f5;
+  --sidebar-border: #252630;
+  --sidebar-ring: #a78bfa;
+}
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::selection {
+    background: rgb(from var(--primary) r g b / 0.3);
+  }
+}
+@layer components {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(from var(--foreground) r g b / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(from var(--foreground) r g b / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-glow {
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, rgb(from var(--primary) r g b / 0.16), transparent 70%);
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground;
+  }
+  .display {
+    @apply font-heading font-bold uppercase tracking-tight;
+  }
+}
