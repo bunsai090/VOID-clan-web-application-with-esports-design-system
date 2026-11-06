@@ -15,10 +15,12 @@ import {
   Users,
   UsersRound } from
 'lucide-react';
+import { sileo } from 'sileo';
 import { toast } from 'sonner';
 import { useAuth } from '../../contexts/AuthContext';
 import { useClanData } from '../../contexts/ClanDataContext';
 import { useTheme } from '../../contexts/ThemeContext';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { VoidLogo } from '../brand/VoidLogo';
 import { Button } from '../ui/Button';
 import {
@@ -80,7 +82,10 @@ export function AdminLayout() {
 
   const handleSignOut = async () => {
     await signOut();
-    toast.success('Signed out');
+    sileo.info({
+      title: 'Signed Out',
+      description: 'Your admin session has ended safely. Built to survive.'
+    });
     navigate('/admin/login');
   };
 
@@ -136,7 +141,21 @@ export function AdminLayout() {
           <SidebarTrigger />
           <span className="h-4 w-px bg-border" aria-hidden="true" />
           <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Admin</span>
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-2">
+            <div
+              title={isSupabaseConfigured ? 'Connected to live Supabase cloud database' : 'Using browser local storage fallback'}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-2.5 py-1 text-[11px] font-mono">
+              <span
+                className={`size-2 rounded-full ${
+                  isSupabaseConfigured
+                    ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)] animate-pulse'
+                    : 'bg-amber-500'
+                }`}
+              />
+              <span className="text-muted-foreground">
+                {isSupabaseConfigured ? 'Supabase Live' : 'Local Storage'}
+              </span>
+            </div>
             <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
               {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </Button>
