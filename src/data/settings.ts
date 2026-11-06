@@ -17,7 +17,7 @@ export const sampleSettings: ClanSettings = {
   'Sample mission. Build a disciplined, respectful clan where every member improves, competes and survives together.',
   vision:
   'Sample vision. Become one of the most respected names in the Rules of Survival community.',
-  socialLinks: { discord: 'https://discord.gg/', facebook: 'https://facebook.com/' },
+  socialLinks: { discord: 'https://discord.gg/CV2Z5maXg', facebook: 'https://facebook.com/' },
   recruitmentRequirements: [
   'Active Rules of Survival account',
   'Able to join voice chat during clan matches',

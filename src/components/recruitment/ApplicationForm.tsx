@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle, CheckCircle2, Loader2, Send } from 'lucide-react';
+import { sileo } from 'sileo';
 import { useClanData } from '../../contexts/ClanDataContext';
 import { validateApplication, type ApplicationFormValues, type FieldErrors } from '../../utils/validation';
 import { CornerBrackets } from '../common/CornerBrackets';
@@ -49,6 +50,10 @@ export function ApplicationForm() {
         experience: values.experience.trim(),
         reason: values.reason.trim(),
         contact: values.contact.trim()
+      });
+      sileo.success({
+        title: 'Enlistment Submitted',
+        description: `Application for [VOID] ${values.ign} received. Leadership will review shortly.`
       });
       setState('success');
       setValues(initial);
