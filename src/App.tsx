@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { ProtectedRoute } from './components/admin/ProtectedRoute';
 import { PublicLayout } from './components/layout/PublicLayout';
@@ -42,7 +42,7 @@ export function App({ defaultTheme = 'dark' }: AppProps) {
             <Routes>
               <Route element={<PublicLayout />}>
                 <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
+                <Route path="/about" element={<Navigate to="/" replace />} />
                 <Route path="/leadership" element={<Leadership />} />
                 <Route path="/members" element={<Members />} />
                 <Route path="/members/:memberId" element={<PlayerProfile />} />
