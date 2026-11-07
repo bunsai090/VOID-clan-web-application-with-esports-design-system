@@ -194,7 +194,9 @@ export function AdminSettings() {
             <AlertDialogDescription>All changes made in this browser will be lost. This cannot be undone.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={resetting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel onClick={() => setResetOpen(false)} disabled={resetting}>
+              Cancel
+            </AlertDialogCancel>
             <Button variant="destructive" onClick={handleReset} disabled={resetting}>
               {resetting && <Loader2 className="size-4 animate-spin" />} Reset data
             </Button>

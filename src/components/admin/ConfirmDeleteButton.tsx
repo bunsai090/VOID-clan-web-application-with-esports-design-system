@@ -55,7 +55,9 @@ export function ConfirmDeleteButton({ itemName, description, onConfirm, successM
             <AlertDialogDescription>{description ?? 'This action cannot be undone.'}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={busy}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel onClick={() => setOpen(false)} disabled={busy}>
+              Cancel
+            </AlertDialogCancel>
             <Button variant="destructive" onClick={handleConfirm} disabled={busy}>
               {busy && <Loader2 className="size-4 animate-spin" />} Delete
             </Button>

@@ -201,7 +201,9 @@ export function AdminLayout() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={loggingOut}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel onClick={() => setShowLogoutConfirm(false)} disabled={loggingOut}>
+              Cancel
+            </AlertDialogCancel>
             <Button variant="destructive" onClick={confirmSignOut} disabled={loggingOut}>
               {loggingOut && <Loader2 className="mr-2 size-4 animate-spin" />} Confirm Sign Out
             </Button>
