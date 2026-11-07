@@ -29,8 +29,8 @@ const SESSION_KEY = 'void-admin-session';
 const LATENCY_MS = 250;
 
 export const DEMO_CREDENTIALS = {
-  email: 'admin@void.gg',
-  password: 'void-admin'
+  email: (import.meta.env.VITE_ADMIN_EMAIL as string | undefined)?.trim().toLowerCase() || 'admin@void.gg',
+  password: (import.meta.env.VITE_ADMIN_PASSWORD as string | undefined)?.trim() || 'void-admin'
 };
 
 export interface AdminSession {
@@ -65,7 +65,25 @@ function readDatabase(): ClanDatabase {
   }
   try {
     const parsed = JSON.parse(raw) as ClanDatabase;
-    return { ...seedDatabase(), ...parsed, settings: { ...sampleSettings, ...parsed.settings } };
+    const settings = { ...sampleSettings, ...parsed.settings };
+    if (settings.game === 'Rules of Survival' || !settings.game) {
+      settings.game = 'ROS REBORN V2';
+    }
+    if (settings.description) {
+      settings.description = settings.description.replace(/Rules of Survival/gi, 'ROS REBORN V2');
+    }
+    if (settings.mission) {
+      settings.mission = settings.mission.replace(/Rules of Survival/gi, 'ROS REBORN V2');
+    }
+    if (settings.vision) {
+      settings.vision = settings.vision.replace(/Rules of Survival/gi, 'ROS REBORN V2');
+    }
+    if (Array.isArray(settings.recruitmentRequirements)) {
+      settings.recruitmentRequirements = settings.recruitmentRequirements.map((r) =>
+        typeof r === 'string' ? r.replace(/Rules of Survival/gi, 'ROS REBORN V2') : r
+      );
+    }
+    return { ...seedDatabase(), ...parsed, settings };
   } catch {
     const seeded = seedDatabase();
     writeDatabase(seeded);

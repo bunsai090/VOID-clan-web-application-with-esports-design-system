@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 
 /** Open/close + "which record" state for admin create/edit sheets. */
 export function useEditorSheet<T>() {

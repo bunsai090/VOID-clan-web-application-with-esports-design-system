@@ -72,7 +72,12 @@ export function HistoryFormSheet({ open, onOpenChange, event, onSave }: HistoryF
           </Select>
         </FormField>
         <FormField id="h-date" label="Date" error={errors.date}>
-          <Input id="h-date" type="date" value={draft.date} onChange={(e) => set('date', e.target.value)} />
+          <Input
+            id="h-date"
+            type="date"
+            value={draft.date ? draft.date.slice(0, 10) : todayISO()}
+            onChange={(e) => set('date', e.target.value)}
+          />
         </FormField>
       </div>
     </EntitySheet>);

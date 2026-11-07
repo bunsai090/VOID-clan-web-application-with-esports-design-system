@@ -152,7 +152,12 @@ export function MemberFormSheet({ open, onOpenChange, member, members, squads, o
           </Select>
         </FormField>
         <FormField id="m-join" label="Join date" error={errors.joinDate}>
-          <Input id="m-join" type="date" value={draft.joinDate} onChange={(e) => set('joinDate', e.target.value)} />
+          <Input
+            id="m-join"
+            type="date"
+            value={draft.joinDate ? draft.joinDate.slice(0, 10) : todayISO()}
+            onChange={(e) => set('joinDate', e.target.value)}
+          />
         </FormField>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">

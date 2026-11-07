@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Loader2, Trash2 } from 'lucide-react';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import {
   AlertDialog,
   AlertDialogCancel,

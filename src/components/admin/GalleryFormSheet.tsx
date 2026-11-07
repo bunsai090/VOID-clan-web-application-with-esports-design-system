@@ -69,20 +69,30 @@ export function GalleryFormSheet({ open, onOpenChange, image, onSave }: GalleryF
           aria-invalid={!!errors.caption || undefined} />
         
       </FormField>
-      <FormField id="g-cat" label="Category">
-        <Select value={draft.category} onValueChange={(v) => setDraft((d) => ({ ...d, category: v as GalleryImage['category'] }))}>
-          <SelectTrigger id="g-cat" className="w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {(Object.keys(galleryCategoryLabels) as GalleryImage['category'][]).map((c) =>
-            <SelectItem key={c} value={c}>
-                {galleryCategoryLabels[c]}
-              </SelectItem>
-            )}
-          </SelectContent>
-        </Select>
-      </FormField>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <FormField id="g-cat" label="Category">
+          <Select value={draft.category} onValueChange={(v) => setDraft((d) => ({ ...d, category: v as GalleryImage['category'] }))}>
+            <SelectTrigger id="g-cat" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {(Object.keys(galleryCategoryLabels) as GalleryImage['category'][]).map((c) =>
+              <SelectItem key={c} value={c}>
+                  {galleryCategoryLabels[c]}
+                </SelectItem>
+              )}
+            </SelectContent>
+          </Select>
+        </FormField>
+        <FormField id="g-date" label="Date">
+          <Input
+            id="g-date"
+            type="date"
+            value={draft.uploadDate ? draft.uploadDate.slice(0, 10) : todayISO()}
+            onChange={(e) => setDraft((d) => ({ ...d, uploadDate: e.target.value }))}
+          />
+        </FormField>
+      </div>
     </EntitySheet>);
 
 }

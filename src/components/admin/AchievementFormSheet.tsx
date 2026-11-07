@@ -73,7 +73,12 @@ export function AchievementFormSheet({ open, onOpenChange, achievement, members,
           </Select>
         </FormField>
         <FormField id="a-date" label="Date" error={errors.date}>
-          <Input id="a-date" type="date" value={draft.date} onChange={(e) => set('date', e.target.value)} />
+          <Input
+            id="a-date"
+            type="date"
+            value={draft.date ? draft.date.slice(0, 10) : todayISO()}
+            onChange={(e) => set('date', e.target.value)}
+          />
         </FormField>
       </div>
       <FormField id="a-member" label="Linked player" hint="Shown as MVP / individual winner. Leave empty for clan-wide achievements.">

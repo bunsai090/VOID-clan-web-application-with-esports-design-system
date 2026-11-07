@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Loader2, RotateCcw, Save } from 'lucide-react';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import { useClanData } from '../../contexts/ClanDataContext';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { AdminPageHeader } from '../../components/admin/AdminPageHeader';
@@ -111,14 +111,17 @@ export function AdminSettings() {
       <section className={section} aria-labelledby="s-identity">
         <h2 id="s-identity" className="font-semibold">Identity</h2>
         <ImageUploadField label="Clan logo" value={draft.logoUrl} onChange={(v) => set('logoUrl', v)} maxSize={256} />
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <FormField id="s-name" label="Clan name" error={errors.clanName}>
             <Input id="s-name" value={draft.clanName} onChange={(e) => set('clanName', e.target.value)} />
           </FormField>
           <FormField id="s-tag" label="Clan tag" error={errors.clanTag}>
             <Input id="s-tag" value={draft.clanTag} onChange={(e) => set('clanTag', e.target.value)} />
           </FormField>
-          <FormField id="s-founded" label="Founding date" hint='Free text, e.g. "2024" or "Unknown"'>
+          <FormField id="s-game" label="Game title">
+            <Input id="s-game" value={draft.game} onChange={(e) => set('game', e.target.value)} placeholder="ROS REBORN V2" />
+          </FormField>
+          <FormField id="s-founded" label="Founding date" hint='e.g. "2024"'>
             <Input id="s-founded" value={draft.foundingDate} onChange={(e) => set('foundingDate', e.target.value)} />
           </FormField>
         </div>

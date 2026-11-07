@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Crown,
@@ -7,6 +7,7 @@ import {
   Image,
   Inbox,
   LayoutDashboard,
+  Loader2,
   LogOut,
   Moon,
   Settings,
@@ -15,13 +16,21 @@ import {
   Users,
   UsersRound } from
 'lucide-react';
-import { sileo } from 'sileo';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import { useAuth } from '../../contexts/AuthContext';
 import { useClanData } from '../../contexts/ClanDataContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { isSupabaseConfigured } from '../../lib/supabase';
 import { VoidLogo } from '../brand/VoidLogo';
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle } from
+'../ui/AlertDialog';
 import { Button } from '../ui/Button';
 import {
   Sidebar,
@@ -77,16 +86,23 @@ export function AdminLayout() {
   const { data } = useClanData();
   const { theme, toggleTheme } = useTheme();
   const pending = data.applications.filter((a) => a.status === 'pending').length;
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const isActive = (to: string) => to === '/admin' ? location.pathname === '/admin' : location.pathname.startsWith(to);
 
-  const handleSignOut = async () => {
-    await signOut();
-    sileo.info({
-      title: 'Signed Out',
-      description: 'Your admin session has ended safely. Built to survive.'
-    });
-    navigate('/admin/login');
+  const confirmSignOut = async () => {
+    setLoggingOut(true);
+    try {
+      await signOut();
+      toast.success('Signed out successfully. Built to survive.');
+      setShowLogoutConfirm(false);
+      navigate('/admin/login');
+    } catch {
+      toast.error('Failed to sign out');
+    } finally {
+      setLoggingOut(false);
+    }
   };
 
   return (
@@ -128,7 +144,7 @@ export function AdminLayout() {
           </div>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton onClick={handleSignOut}>
+              <SidebarMenuButton onClick={() => setShowLogoutConfirm(true)}>
                 <LogOut />
                 <span>Sign out</span>
               </SidebarMenuButton>
@@ -171,6 +187,27 @@ export function AdminLayout() {
           <Outlet />
         </div>
       </SidebarInset>
+
+      {/* Logout Confirmation Warning Modal */}
+      <AlertDialog open={showLogoutConfirm} onOpenChange={(open) => !loggingOut && setShowLogoutConfirm(open)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <LogOut className="size-5 text-destructive" />
+              Sign out of Admin Console?
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              Sigurado ka ba na gusto mong mag-log out? Magtatapos ang iyong active admin session at kailangan mong mag-sign in muli upang makapag-manage ng clan records.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={loggingOut}>Cancel</AlertDialogCancel>
+            <Button variant="destructive" onClick={confirmSignOut} disabled={loggingOut}>
+              {loggingOut && <Loader2 className="mr-2 size-4 animate-spin" />} Confirm Sign Out
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </SidebarProvider>);
 
 }

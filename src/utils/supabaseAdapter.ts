@@ -158,22 +158,40 @@ export function applicationFromRow(row: any): Application {
   };
 }
 
+export function applicationToRow(app: Application) {
+  return {
+    id: app.id,
+    ign: app.ign,
+    age: app.age !== null && app.age !== undefined ? Number(app.age) : null,
+    previous_clan: app.previousClan || null,
+    experience: app.experience,
+    reason: app.reason,
+    contact: app.contact,
+    status: app.status,
+    submitted_at: app.submittedAt
+  };
+}
+
 export function settingsFromRow(row: any, fallback: ClanSettings): ClanSettings {
   if (!row) return fallback;
+  const rawGame = row.game || fallback.game;
+  const game = rawGame === 'Rules of Survival' ? 'ROS REBORN V2' : rawGame;
   return {
     clanName: row.clan_name || fallback.clanName,
     clanTag: row.clan_tag || fallback.clanTag,
-    game: row.game || fallback.game,
+    game,
     slogan: row.slogan || fallback.slogan,
     tagline: row.tagline || fallback.tagline,
-    description: row.description || fallback.description,
-    background: row.background || fallback.background,
+    description: (row.description || fallback.description).replace(/Rules of Survival/gi, 'ROS REBORN V2'),
+    background: (row.background || fallback.background).replace(/Rules of Survival/gi, 'ROS REBORN V2'),
     foundingDate: row.founding_date || fallback.foundingDate,
     founders: Array.isArray(row.founders) ? row.founders : fallback.founders,
-    mission: row.mission || fallback.mission,
-    vision: row.vision || fallback.vision,
+    mission: (row.mission || fallback.mission).replace(/Rules of Survival/gi, 'ROS REBORN V2'),
+    vision: (row.vision || fallback.vision).replace(/Rules of Survival/gi, 'ROS REBORN V2'),
     socialLinks: row.social_links || fallback.socialLinks,
-    recruitmentRequirements: Array.isArray(row.recruitment_requirements) ? row.recruitment_requirements : fallback.recruitmentRequirements,
+    recruitmentRequirements: Array.isArray(row.recruitment_requirements)
+      ? row.recruitment_requirements.map((r: string) => (typeof r === 'string' ? r.replace(/Rules of Survival/gi, 'ROS REBORN V2') : r))
+      : fallback.recruitmentRequirements,
     expectedBehavior: Array.isArray(row.expected_behavior) ? row.expected_behavior : fallback.expectedBehavior,
     clanRules: Array.isArray(row.clan_rules) ? row.clan_rules : fallback.clanRules,
     logoUrl: row.logo_url || fallback.logoUrl
@@ -232,7 +250,7 @@ export async function fetchFromSupabase(fallback: ClanDatabase): Promise<ClanDat
     members: membersRes.data ? membersRes.data.map(memberFromRow) : fallback.members,
     squads: squadsRes.data ? squadsRes.data.map(squadFromRow) : fallback.squads,
     achievements: achievementsRes.data ? achievementsRes.data.map(achievementFromRow) : fallback.achievements,
-    history: historyRes.data ? historyRes.data.map(historyFromRow) : fallback.history,
+    history: historyRes.data && historyRes.data.length > 0 ? historyRes.data.map(historyFromRow) : fallback.history,
     gallery: galleryRes.data ? galleryRes.data.map(galleryFromRow) : fallback.gallery,
     applications: applicationsRes.data ? applicationsRes.data.map(applicationFromRow) : fallback.applications
   };
@@ -259,9 +277,23 @@ export async function upsertToSupabase<K extends CollectionKey>(
   else if (key === 'achievements') rowPayload = achievementToRow(record as Achievement);
   else if (key === 'history') rowPayload = historyToRow(record as HistoryEvent);
   else if (key === 'gallery') rowPayload = galleryToRow(record as GalleryImage);
-  else if (key === 'applications') rowPayload = record;
+  else if (key === 'applications') rowPayload = applicationToRow(record as Application);
 
-  const { error } = await supabase.from(tableMap[key]).upsert(rowPayload, { onConflict: 'id' });
+  let { error } = await supabase.from(tableMap[key]).upsert(rowPayload, { onConflict: 'id' });
+  if (error && error.message.includes("'image_url'")) {
+    console.warn(`[Supabase] Column 'image_url' missing on '${tableMap[key]}'. Retrying without image_url. Please execute 'ALTER TABLE ${tableMap[key]} ADD COLUMN IF NOT EXISTS image_url TEXT;' in Supabase SQL Editor.`);
+    const fallbackPayload = { ...rowPayload };
+    delete fallbackPayload.image_url;
+    const retry = await supabase.from(tableMap[key]).upsert(fallbackPayload, { onConflict: 'id' });
+    error = retry.error;
+  }
+  if (error && error.message.includes("'event_type'")) {
+    console.warn(`[Supabase] Column 'event_type' missing on '${tableMap[key]}'. Retrying without event_type. Please execute 'ALTER TABLE clan_history ADD COLUMN IF NOT EXISTS event_type TEXT DEFAULT ''milestone'';' in Supabase SQL Editor.`);
+    const fallbackPayload = { ...rowPayload };
+    delete fallbackPayload.event_type;
+    const retry = await supabase.from(tableMap[key]).upsert(fallbackPayload, { onConflict: 'id' });
+    error = retry.error;
+  }
   if (error) throw new Error(error.message);
 }
 
@@ -299,18 +331,7 @@ export async function updateSupabaseSettings(settings: ClanSettings): Promise<vo
 export async function insertSupabaseApplication(app: Application): Promise<void> {
   if (!supabase) return;
 
-  const { error } = await supabase.from('applications').insert({
-    id: app.id,
-    ign: app.ign,
-    age: app.age,
-    previous_clan: app.previousClan || null,
-    experience: app.experience,
-    reason: app.reason,
-    contact: app.contact,
-    status: app.status,
-    submitted_at: app.submittedAt
-  });
-
+  const { error } = await supabase.from('applications').insert(applicationToRow(app));
   if (error) throw new Error(error.message);
 }
 

@@ -24,17 +24,17 @@ CREATE TABLE clan_settings (
   id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   clan_name TEXT NOT NULL DEFAULT 'VOID',
   clan_tag TEXT NOT NULL DEFAULT 'VOID',
-  game TEXT NOT NULL DEFAULT 'Rules of Survival',
+  game TEXT NOT NULL DEFAULT 'ROS REBORN V2',
   slogan TEXT NOT NULL DEFAULT 'WE ARE VOID. BUILT TO SURVIVE.',
   tagline TEXT DEFAULT 'One clan. One identity. Countless battles.',
-  description TEXT NOT NULL DEFAULT 'VOID is a Rules of Survival clan built on discipline, loyalty and the drive to be the last squad standing.',
+  description TEXT NOT NULL DEFAULT 'VOID is a ROS REBORN V2 clan built on discipline, loyalty and the drive to be the last squad standing.',
   background TEXT DEFAULT 'VOID was established as a disciplined competitive unit, forged through hundreds of drops and tournament battles.',
   founding_date TEXT DEFAULT '2024',
   founders JSONB DEFAULT '["Player_01", "Player_02", "Player_03"]'::jsonb,
   mission TEXT DEFAULT 'Build a disciplined, respectful clan where every member improves, competes and survives together.',
-  vision TEXT DEFAULT 'Become one of the most respected and feared names in the competitive Rules of Survival community.',
+  vision TEXT DEFAULT 'Become one of the most respected and feared names in the competitive ROS REBORN V2 community.',
   social_links JSONB DEFAULT '{"discord": "https://discord.gg/CV2Z5maXg", "facebook": "https://facebook.com/"}'::jsonb,
-  recruitment_requirements JSONB DEFAULT '["Active Rules of Survival account", "Able to join voice chat during clan matches", "Play regularly — at least a few sessions per week", "Willing to follow squad leaders and clan rules"]'::jsonb,
+  recruitment_requirements JSONB DEFAULT '["Active ROS REBORN V2 account", "Able to join voice chat during clan matches", "Play regularly — at least a few sessions per week", "Willing to follow squad leaders and clan rules"]'::jsonb,
   expected_behavior JSONB DEFAULT '["Respect every member, opponent and community", "Communicate clearly and stay calm under pressure", "Represent the [VOID] tag with pride — no cheating, no toxicity"]'::jsonb,
   clan_rules JSONB DEFAULT '["No cheating, hacking or exploiting — immediate removal.", "Respect leadership decisions; raise disagreements privately.", "Notify your squad leader if you will be inactive for 7+ days.", "Wear the [VOID] tag during official clan matches.", "Keep internal clan matters inside the clan."]'::jsonb,
   logo_url TEXT,
@@ -169,9 +169,77 @@ INSERT INTO clan_settings (clan_name, clan_tag, game, slogan, tagline, social_li
 VALUES (
   'VOID',
   'VOID',
-  'Rules of Survival',
+  'ROS REBORN V2',
   'WE ARE VOID. BUILT TO SURVIVE.',
   'One clan. One identity. Countless battles.',
   '{"discord": "https://discord.gg/CV2Z5maXg", "facebook": "https://facebook.com/"}'::jsonb
 )
 ON CONFLICT (id) DO NOTHING;
+
+-- -----------------------------------------------------------------------------
+-- INITIAL CLAN HISTORY SEED (Lore & Competitive Milestones)
+-- -----------------------------------------------------------------------------
+INSERT INTO clan_history (id, title, description, date, event_type, image_url)
+VALUES
+  (
+    'h01',
+    'The Genesis of VOID Clan',
+    'Forged out of the chaos of Fearless Fiord drops, VOID was founded by veteran survivors with one clear vision: build a disciplined, ruthless competitive unit bound by loyalty and tactical execution.',
+    '2024-01-01',
+    'founding',
+    '/09fedc39-9c61-40f8-8eb9-57033151eda3.jpg'
+  ),
+  (
+    'h02',
+    'The First 10 Survivors: Founding Vanguard',
+    'The initial 10-player vanguard was officially established after rigorous tryouts. Rules of communication, callout discipline, and combat roles were set into VOID’s permanent competitive code.',
+    '2024-01-20',
+    'founding',
+    NULL
+  ),
+  (
+    'h03',
+    'Formation of Tactical Squads Alpha & Bravo',
+    'Due to rising scrim schedules, clan leadership split the roster into specialized fireteams: Squad Alpha for frontline assault and Squad Bravo for tactical flank rotations.',
+    '2024-03-15',
+    'growth',
+    NULL
+  ),
+  (
+    'h04',
+    'The Gas Station Defense — 4v16 Scrim Victory',
+    'A legendary final circle showdown. Trapped inside the shrinking radiation zone at Ghas gas station, Squad Alpha held the chokepoint against three converging squads to secure the Chicken Dinner.',
+    '2024-06-22',
+    'battle',
+    '/57676a97-e508-4b5b-b89a-07c38a9ecf82.jpg'
+  ),
+  (
+    'h05',
+    'Roster Expansion: 30 Competitive Operators',
+    'Following a surge of enlistment applications across the ROS REBORN V2 community, VOID expanded its active ranks, welcoming top fraggers and disciplined scout players.',
+    '2024-10-10',
+    'growth',
+    NULL
+  ),
+  (
+    'h06',
+    'Champions of the Fearless Fiord Invitational',
+    'VOID secured its first major community tournament championship with back-to-back first-place finishes in rounds 4 and 5, setting the tournament record with 34 collective eliminations.',
+    '2025-02-18',
+    'battle',
+    '/627e8020-f4ca-4a0b-8d59-adfb915e8df7.jpg'
+  ),
+  (
+    'h07',
+    'Official Esports Command Platform Launch',
+    'Transitioned into a recognized gaming organization with an official digital headquarters, real-time player directory, and centralized Supabase cloud management console.',
+    '2025-06-05',
+    'milestone',
+    NULL
+  )
+ON CONFLICT (id) DO UPDATE SET
+  title = EXCLUDED.title,
+  description = EXCLUDED.description,
+  date = EXCLUDED.date,
+  event_type = EXCLUDED.event_type,
+  image_url = EXCLUDED.image_url;

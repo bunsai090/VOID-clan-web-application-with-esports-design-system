@@ -1,9 +1,9 @@
-# VOID — Official Rules of Survival Clan Web Platform
+# VOID — Official ROS REBORN V2 Clan Web Platform
 
 > **"WE ARE VOID. BUILT TO SURVIVE."**  
 > *One clan. One identity. Countless battles.*
 
-An official, minimalist gaming website and competitive community portal for the **VOID** Rules of Survival clan. Built with a modern esports organization identity, tactical HUD design system, searchable member directory, squad management, trophy room, and private administrative dashboard.
+An official, minimalist gaming website and competitive community portal for the **VOID** ROS REBORN V2 clan. Built with a modern esports organization identity, tactical HUD design system, searchable member directory, squad management, trophy room, and private administrative dashboard.
 
 ---
 

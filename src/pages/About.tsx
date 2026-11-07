@@ -15,7 +15,7 @@ const ABOUT_IMAGE = '/09fedc39-9c61-40f8-8eb9-57033151eda3.jpg';
 const coreValues = [
   { icon: Shield, title: 'Loyalty', text: 'We fight for the tag and for each other — in wins and in losses.' },
   { icon: Crosshair, title: 'Discipline', text: 'Calls are followed, rotations are planned, egos stay at the drop zone.' },
-  { icon: Handshake, title: 'Respect', text: 'Toward teammates, opponents and the wider Rules of Survival community.' },
+  { icon: Handshake, title: 'Respect', text: 'Toward teammates, opponents and the wider ROS REBORN V2 community.' },
   { icon: Flame, title: 'Drive', text: 'Every match is a chance to improve. Survival is earned, not given.' }
 ];
 

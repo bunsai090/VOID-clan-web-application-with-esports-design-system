@@ -1,6 +1,21 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, Moon, ShieldCheck, Sun } from 'lucide-react';
+import {
+  Clock,
+  Crosshair,
+  Home,
+  ImageIcon,
+  Menu,
+  MessageCircle,
+  Moon,
+  Shield,
+  ShieldCheck,
+  Sun,
+  Trophy,
+  UserPlus,
+  Users,
+  X
+} from 'lucide-react';
 import { useClanData } from '../../contexts/ClanDataContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { VoidLogo } from '../brand/VoidLogo';
@@ -10,13 +25,12 @@ import { cn } from '../../utils/cn';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '../ui/Sheet';
 
 export const publicNavLinks = [
-  { to: '/about', label: 'About' },
-  { to: '/leadership', label: 'Leadership' },
-  { to: '/members', label: 'Members' },
-  { to: '/squads', label: 'Squads' },
-  { to: '/achievements', label: 'Achievements' },
-  { to: '/history', label: 'History' },
-  { to: '/gallery', label: 'Gallery' }
+  { to: '/leadership', label: 'Leadership', icon: Shield },
+  { to: '/members', label: 'Members', icon: Users },
+  { to: '/squads', label: 'Squads', icon: Crosshair },
+  { to: '/achievements', label: 'Achievements', icon: Trophy },
+  { to: '/history', label: 'History', icon: Clock },
+  { to: '/gallery', label: 'Gallery', icon: ImageIcon }
 ];
 
 export function Navbar() {
@@ -25,8 +39,14 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const { settings } = data;
 
+  const mobileLinks = [
+    { to: '/', label: 'Home', icon: Home, end: true },
+    ...publicNavLinks,
+    { to: '/recruitment', label: 'Recruitment', icon: UserPlus }
+  ];
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md transition-colors">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-md transition-colors">
       <nav className="container flex h-16 items-center justify-between gap-6" aria-label="Main">
         <Link
           to="/"
@@ -99,59 +119,116 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden text-foreground"
+            className="lg:hidden text-foreground hover:bg-secondary/60 active:scale-90 transition-all duration-200"
             onClick={() => setOpen(true)}
+            aria-expanded={open}
             aria-label="Open navigation menu"
           >
-            <Menu className="size-5" />
+            <Menu className="size-5 transition-transform duration-200 hover:rotate-90" />
           </Button>
         </div>
       </nav>
 
-      {/* Mobile Drawer Navigation Sheet */}
+      {/* Mobile Drawer Navigation Sheet — 100% Solid & Opaque */}
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="right" className="w-[300px] border-l border-border bg-background p-0">
-          <SheetHeader className="border-b border-border/80 p-5">
+        <SheetContent
+          side="right"
+          showCloseButton={false}
+          className="flex h-full w-[88vw] max-w-[320px] flex-col border-l border-border bg-[#101116] p-0 text-foreground shadow-2xl"
+        >
+          {/* Drawer Header */}
+          <SheetHeader className="flex flex-row items-center justify-between border-b border-border/80 p-5">
             <SheetTitle className="flex items-center gap-3">
               <VoidLogo size={28} logoUrl={settings.logoUrl} />
-              <span className="font-heading font-bold tracking-[0.2em]">{settings.clanName}</span>
+              <div className="flex flex-col text-left">
+                <span className="font-heading text-sm font-bold tracking-[0.2em] text-foreground">
+                  {settings.clanName}
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-widest text-primary">
+                  {settings.game}
+                </span>
+              </div>
             </SheetTitle>
             <SheetDescription className="sr-only">Site navigation</SheetDescription>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="grid size-8 place-items-center rounded-lg border border-border/80 bg-secondary/60 text-muted-foreground transition-all duration-150 hover:bg-secondary hover:text-foreground active:scale-90"
+              aria-label="Close menu"
+            >
+              <X className="size-4" />
+            </button>
           </SheetHeader>
 
-          <div className="flex h-[calc(100vh-5rem)] flex-col justify-between p-4">
-            <ul className="flex flex-col gap-1">
-              {[{ to: '/', label: 'Home' }, ...publicNavLinks, { to: '/recruitment', label: 'Recruitment' }].map(
-                (link) => (
+          {/* Drawer Links List */}
+          <div className="flex flex-1 flex-col justify-between overflow-y-auto p-4">
+            <ul className="flex flex-col gap-1.5">
+              {mobileLinks.map((link) => {
+                const IconComponent = link.icon;
+                return (
                   <li key={link.to}>
                     <NavLink
                       to={link.to}
-                      end={link.to === '/'}
+                      end={link.end}
                       onClick={() => setOpen(false)}
                       className={({ isActive }) =>
                         cn(
-                          'flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium transition-colors',
+                          'flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-all',
                           isActive
-                            ? 'bg-primary/10 text-primary font-semibold'
-                            : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                            ? 'border border-primary/40 bg-primary/15 font-semibold text-primary shadow-[0_0_12px_-2px_rgba(167,139,250,0.3)]'
+                            : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground'
                         )
                       }
                     >
-                      {link.label}
+                      {({ isActive }) => (
+                        <>
+                          <IconComponent
+                            className={cn('size-4 shrink-0', isActive ? 'text-primary' : 'text-muted-foreground')}
+                          />
+                          <span className="flex-1">{link.label}</span>
+                          {isActive && (
+                            <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                          )}
+                        </>
+                      )}
                     </NavLink>
                   </li>
-                )
-              )}
+                );
+              })}
             </ul>
 
-            <div className="border-t border-border/80 pt-4">
+            {/* Mobile CTAs & Operations */}
+            <div className="mt-6 space-y-3 border-t border-border/80 pt-4">
               <Link
-                to="/admin"
+                to="/recruitment"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:bg-secondary hover:text-foreground"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-2.5 font-medium text-sm text-primary-foreground shadow-[0_0_15px_-3px_rgba(167,139,250,0.4)] transition-all hover:bg-primary/90"
               >
-                <ShieldCheck className="size-4 text-primary" /> Admin Portal
+                <UserPlus className="size-4" />
+                <span>Join {settings.clanName}</span>
               </Link>
+
+              <div className="flex flex-col gap-1 pt-1">
+                <Link
+                  to="/admin"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+                >
+                  <ShieldCheck className="size-4 text-primary" />
+                  <span>Admin Portal</span>
+                </Link>
+
+                <a
+                  href={settings.socialLinks.discord}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 font-mono text-xs tracking-wider text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+                >
+                  <MessageCircle className="size-4 text-[#5865F2]" />
+                  <span>Discord: <strong className="text-primary font-normal">bunsai0969</strong></span>
+                </a>
+              </div>
             </div>
           </div>
         </SheetContent>

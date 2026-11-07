@@ -2,6 +2,7 @@ import React from 'react';
 import { useClanData } from '../contexts/ClanDataContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { ErrorState } from '../components/common/ErrorState';
+import { CoreValuesSection } from '../components/home/CoreValuesSection';
 import { FeaturedLeadership } from '../components/home/FeaturedLeadership';
 import { FeaturedMembers } from '../components/home/FeaturedMembers';
 import { GalleryPreview } from '../components/home/GalleryPreview';
@@ -43,6 +44,7 @@ export function Home() {
     <>
       <HeroSection settings={settings} />
       <OverviewStats loading={loading} stats={stats} />
+      <CoreValuesSection settings={settings} />
       {error &&
       <div className="container pt-12">
           <ErrorState message={error} onRetry={reload} />

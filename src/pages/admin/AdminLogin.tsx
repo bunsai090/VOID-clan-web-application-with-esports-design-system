@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Loader2, Lock } from 'lucide-react';
-import { sileo } from 'sileo';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import { useAuth } from '../../contexts/AuthContext';
 import { useClanData } from '../../contexts/ClanDataContext';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
@@ -11,7 +10,6 @@ import { CornerBrackets } from '../../components/common/CornerBrackets';
 import { FormField } from '../../components/common/FormField';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
-import { DEMO_CREDENTIALS } from '../../utils/clanApi';
 
 export function AdminLogin() {
   useDocumentTitle('Admin Sign In — VOID');
@@ -31,28 +29,19 @@ export function AdminLogin() {
     e.preventDefault();
     if (!email.trim() || !password) {
       setError('Enter your email and password.');
-      sileo.warning({
-        title: 'Missing Credentials',
-        description: 'Please enter both your email and password to proceed.'
-      });
+      toast.error('Please enter both your email and password.');
       return;
     }
     setBusy(true);
     setError('');
     try {
       await signIn(email, password);
-      sileo.success({
-        title: 'Welcome back, Commander',
-        description: `Signed in as ${email}. VOID command console active.`
-      });
+      toast.success(`Welcome back, Commander (${email})`);
       navigate(from, { replace: true });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Sign in failed';
       setError(msg);
-      sileo.error({
-        title: 'Authentication Denied',
-        description: msg
-      });
+      toast.error(msg);
     } finally {
       setBusy(false);
     }
@@ -103,7 +92,7 @@ export function AdminLogin() {
                 id="email"
                 type="email"
                 autoComplete="email"
-                placeholder="admin@void.gg"
+                placeholder="commander@void.gg"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="h-10 bg-background/50"
@@ -139,26 +128,6 @@ export function AdminLogin() {
               )}
             </Button>
           </form>
-        </div>
-
-        {/* Prototype Demo Credential Helper Card */}
-        <div className="mt-4 rounded-xl border border-dashed border-primary/40 bg-primary/5 p-4 text-xs">
-          <p className="font-mono uppercase tracking-wider text-primary font-semibold">Prototype Demo Access</p>
-          <p className="mt-1.5 text-muted-foreground">
-            Email: <code className="rounded bg-background/60 px-1 text-foreground">{DEMO_CREDENTIALS.email}</code>
-            <br />
-            Password: <code className="rounded bg-background/60 px-1 text-foreground">{DEMO_CREDENTIALS.password}</code>
-          </p>
-          <button
-            type="button"
-            className="mt-2 font-mono text-[11px] uppercase tracking-wider text-primary underline underline-offset-4 hover:text-primary/80"
-            onClick={() => {
-              setEmail(DEMO_CREDENTIALS.email);
-              setPassword(DEMO_CREDENTIALS.password);
-            }}
-          >
-            Auto-fill credentials
-          </button>
         </div>
       </div>
     </main>
