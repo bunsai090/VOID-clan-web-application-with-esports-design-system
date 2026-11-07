@@ -4,6 +4,7 @@ import { AdminLayout } from './components/admin/AdminLayout';
 import { ProtectedRoute } from './components/admin/ProtectedRoute';
 import { PublicLayout } from './components/layout/PublicLayout';
 import { ThemedToaster } from './components/layout/ThemedToaster';
+import { Analytics } from '@vercel/analytics/react';
 import { AuthProvider } from './contexts/AuthContext';
 import { ClanDataProvider } from './contexts/ClanDataContext';
 import { ThemeProvider } from './contexts/ThemeContext';
@@ -75,6 +76,7 @@ export function App({ defaultTheme = 'dark' }: AppProps) {
             </Routes>
           </BrowserRouter>
           <ThemedToaster />
+          <Analytics />
         </AuthProvider>
       </ClanDataProvider>
     </ThemeProvider>);
