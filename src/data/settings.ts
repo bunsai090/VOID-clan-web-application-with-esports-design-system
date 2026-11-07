@@ -4,11 +4,11 @@ import type { ClanSettings } from '../types/clan';
 export const sampleSettings: ClanSettings = {
   clanName: 'VOID',
   clanTag: 'VOID',
-  game: 'Rules of Survival',
+  game: 'ROS REBORN V2',
   slogan: 'WE ARE VOID. BUILT TO SURVIVE.',
   tagline: 'One clan. One identity. Countless battles.',
   description:
-  'VOID is a Rules of Survival clan built on discipline, loyalty and the drive to be the last squad standing. We play as one unit — on the battlefield and in the community.',
+  'VOID is a ROS REBORN V2 clan built on discipline, loyalty and the drive to be the last squad standing. We play as one unit — on the battlefield and in the community.',
   background:
   'Sample background. Replace with the real story of how VOID started, where its members came from, and what shaped the clan into what it is today.',
   foundingDate: 'Unknown',
@@ -16,10 +16,10 @@ export const sampleSettings: ClanSettings = {
   mission:
   'Sample mission. Build a disciplined, respectful clan where every member improves, competes and survives together.',
   vision:
-  'Sample vision. Become one of the most respected names in the Rules of Survival community.',
+  'Sample vision. Become one of the most respected names in the ROS REBORN V2 community.',
   socialLinks: { discord: 'https://discord.gg/CV2Z5maXg', facebook: 'https://facebook.com/' },
   recruitmentRequirements: [
-  'Active Rules of Survival account',
+  'Active ROS REBORN V2 account',
   'Able to join voice chat during clan matches',
   'Play regularly — at least a few sessions per week',
   'Willing to follow squad leaders and clan rules'],
