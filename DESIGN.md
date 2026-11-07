@@ -1,4 +1,4 @@
-# VOID — Official Rules of Survival Clan Website
+# VOID — Official ROS REBORN V2 Clan Website
 ## Master Design System & Architectural Specification (`DESIGN.md`)
 
 > **Concept Thesis:** A minimalist gaming website with a premium esports organization identity. Designed to feel like an established, tier-one competitive gaming organization rather than a typical, cluttered clan template.
@@ -10,7 +10,7 @@
 ### 1.1 Brand Overview
 * **Clan Name:** VOID
 * **Clan Tag:** `[VOID]`
-* **Title Game:** *Rules of Survival*
+* **Title Game:** *ROS REBORN V2*
 * **Active Roster:** 20–50 Competitive Players
 * **Aesthetic Direction:** Minimalist Gaming / Premium Esports
 * **Primary Slogan:** *"WE ARE VOID. BUILT TO SURVIVE."*
