@@ -153,14 +153,14 @@ export function AdminLayout() {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset className="min-w-0 bg-background">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur md:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 sm:gap-3 border-b border-border bg-background/80 px-3 sm:px-4 backdrop-blur md:px-6">
           <SidebarTrigger />
           <span className="h-4 w-px bg-border" aria-hidden="true" />
           <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Admin</span>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <div
               title={isSupabaseConfigured ? 'Connected to live Supabase cloud database' : 'Using browser local storage fallback'}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-2.5 py-1 text-[11px] font-mono">
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] font-mono">
               <span
                 className={`size-2 rounded-full ${
                   isSupabaseConfigured
@@ -168,7 +168,7 @@ export function AdminLayout() {
                     : 'bg-amber-500'
                 }`}
               />
-              <span className="text-muted-foreground">
+              <span className="hidden sm:inline text-muted-foreground">
                 {isSupabaseConfigured ? 'Supabase Live' : 'Local Storage'}
               </span>
             </div>
@@ -177,13 +177,12 @@ export function AdminLayout() {
             </Button>
             <Link
               to="/"
-              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
-              
-              <ExternalLink className="size-3.5" /> View site
+              className="inline-flex h-8 items-center gap-1.5 sm:gap-2 rounded-lg px-2 sm:px-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
+              <ExternalLink className="size-3.5" /> <span className="hidden sm:inline">View site</span>
             </Link>
           </div>
         </header>
-        <div className="flex-1 px-4 py-8 md:px-8">
+        <div className="flex-1 px-4 py-6 md:px-8 md:py-8">
           <Outlet />
         </div>
       </SidebarInset>

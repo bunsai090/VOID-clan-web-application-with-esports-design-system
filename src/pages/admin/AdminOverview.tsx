@@ -62,14 +62,14 @@ export function AdminOverview() {
   return <div className="mx-auto max-w-6xl">
       <AdminPageHeader title="Overview" description={`Status of ${data.settings.clanName} at a glance.`} actions={<SampleDataNotice />} />
       {error && <div className="mb-6"><ErrorState message={error} onRetry={reload} /></div>}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-        {stats.map((s) => <Link key={s.label} to={s.to} className={s.highlight ? 'group rounded-xl border border-primary/50 bg-primary/5 p-5 transition-colors' : 'group rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40'}>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        {stats.map((s) => <Link key={s.label} to={s.to} className={s.highlight ? 'group rounded-xl border border-primary/50 bg-primary/5 p-4 sm:p-5 transition-colors' : 'group rounded-xl border border-border bg-card p-4 sm:p-5 transition-colors hover:border-primary/40'}>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">{s.label}</span>
-              <s.icon className="size-4 text-primary" aria-hidden="true" />
+              <span className="text-xs sm:text-sm font-medium text-muted-foreground">{s.label}</span>
+              <s.icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
             </div>
-            <div className="mt-4 font-heading text-4xl font-bold tracking-tight">
-              {loading ? <Skeleton className="h-10 w-16" /> : s.value}
+            <div className="mt-3 sm:mt-4 font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
+              {loading ? <Skeleton className="h-8 w-14 sm:h-10 sm:w-16" /> : s.value}
             </div>
           </Link>)}
       </div>
